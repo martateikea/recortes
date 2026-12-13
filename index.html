@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%}
+</style>
+<title>Marta Sarabia · Recortes</title>
+<meta name="description" content="Collage analógico de Marta Sarabia. Recorto, pego y coso trozos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una pared de sala. Las obras cuelgan con el centro sobre una línea común, cada una con su cartela; se recorre arrastrando. */
+:root{
+  --wall:#f3f3f0;
+  --ink:#141414;
+  --ink-soft:#6b6b66;
+  --line:#dcdcd6;
+  --accent:#2341a6;
+  --panel:#fbfbf9;
+  --scrim:rgba(243,243,240,.86);
+  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 18px 34px -18px rgba(0,0,0,.28);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --wall:#131313;--ink:#ecebe6;--ink-soft:#97968f;--line:#2b2b29;--accent:#7f9bff;--panel:#1a1a19;--scrim:rgba(19,19,19,.86);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 34px -18px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --wall:#131313;--ink:#ecebe6;--ink-soft:#97968f;--line:#2b2b29;--accent:#7f9bff;--panel:#1a1a19;--scrim:rgba(19,19,19,.86);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 34px -18px rgba(0,0,0,.8);color-scheme:dark}
+
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--wall);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.6;overflow:hidden}
+body.is-index{overflow:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Cabecera */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--wall)}
+.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-block:14px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
+  background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.35rem;letter-spacing:-.03em;text-decoration:none;color:inherit;white-space:nowrap}
+.cut{display:inline-block;background:var(--ink);color:var(--wall);padding:.02em .14em .1em;transform:rotate(-2.5deg);
+  clip-path:polygon(0 4%,8% 0,22% 5%,41% 1%,63% 4%,82% 0,100% 5%,98% 48%,100% 96%,77% 100%,55% 95%,33% 100%,12% 96%,0 100%,2% 52%)}
+.menu{display:flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
+.menu a,.menu button{background:none;border:0;padding:8px 10px;cursor:pointer;text-decoration:none;color:var(--ink-soft)}
+.menu [aria-current="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.menu a:hover,.menu button:hover{color:var(--ink)}
+
+/* Pared */
+.viewport{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.viewport.dragging{cursor:grabbing}
+.wall{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.work{position:absolute;margin:0}
+.work button{all:unset;display:block;cursor:pointer;width:100%}
+.work img{display:block;width:100%;height:auto;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;pointer-events:none}
+.work button:hover img,.work button:focus-visible img{transform:translateY(-6px)}
+.work button:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
+.cartela{position:absolute;left:0;right:-20px;top:calc(100% + 16px);font-family:var(--f-mono);font-size:11px;line-height:1.5;color:var(--ink-soft)}
+.cartela b{text-wrap:balance}
+.pub-tag{display:block;margin-top:4px;color:var(--accent);font-family:var(--f-mono);font-weight:500}
+.detail .d-pub{margin:-14px 0 26px;font-size:.82rem}
+.detail .d-text{margin:0 0 26px;max-width:46ch}
+.detail .d-text p{margin:0 0 .7em;font-size:1.02rem;line-height:1.55}
+.detail .d-text p:last-child{margin:0}
+.detail .info{max-height:100%;overflow-y:auto}
+.cartela b{display:block;font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink)}
+.title-block{position:absolute;text-align:left}
+.title-block h1{font-family:var(--f-display);font-weight:800;font-size:132px;line-height:.86;letter-spacing:-.045em;margin:0 0 22px}
+.title-block p{margin:0;font-size:22px;line-height:1.35;max-width:22ch}
+.title-block p em{color:var(--accent)}
+.cta,.panel .ig{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-mono);letter-spacing:.04em;text-decoration:none;color:var(--wall);background:var(--ink);cursor:pointer;border:0;
+  transform:rotate(1.6deg);transition:transform .25s ease,background .25s ease;
+  clip-path:polygon(1% 9%,14% 2%,31% 7%,52% 0,71% 6%,88% 1%,99% 8%,97% 37%,100% 63%,98% 95%,79% 99%,58% 93%,37% 100%,19% 94%,3% 99%,0 68%,2% 40%)}
+.cta{margin-top:26px;font-size:15px;text-transform:uppercase;padding:16px 24px 18px}
+.cta:hover,.panel .ig:hover{background:var(--accent);color:var(--wall);transform:rotate(-1deg)}
+.cta-note{display:block;margin-top:12px;font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+.walltext{position:absolute;font-size:17px;line-height:1.55}
+.walltext h2{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.03em;margin:0 0 18px}
+.walltext h2 s{text-decoration-color:var(--accent);text-decoration-thickness:4px}
+.walltext p{margin:0 0 12px}
+.sala{position:absolute;width:1px;background:var(--line)}
+.walltext .sala-label{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+.walltext .more{font-family:var(--f-mono);font-size:12px;background:none;border:0;padding:0;border-bottom:1px solid var(--ink);cursor:pointer;letter-spacing:.04em;text-transform:uppercase}
+
+/* Controles */
+.hud{position:fixed;z-index:15;left:max(20px,calc(env(safe-area-inset-left,0px) + 12px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:10px}
+.minimap{position:relative;width:150px;background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.minimap i{position:absolute;background:var(--ink-soft);opacity:.55}
+.minimap .vp{position:absolute;border:1.5px solid var(--accent);background:transparent;opacity:1}
+.zoom{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--panel)}
+.zoom button{width:34px;height:34px;border:0;background:none;cursor:pointer;font-family:var(--f-mono);font-size:15px}
+.zoom button+button{border-top:1px solid var(--line)}
+.hint{position:fixed;z-index:15;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--ink);color:var(--wall);padding:9px 14px;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+.hint.gone{opacity:0}
+
+/* Interruptor pared / lista */
+.switch{position:fixed;z-index:16;right:max(20px,calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;background:var(--panel);border:1px solid var(--line);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+.switch a{padding:10px 14px;text-decoration:none;color:var(--ink-soft)}
+.switch a+a{border-left:1px solid var(--line)}
+.switch a[aria-current="true"]{background:var(--ink);color:var(--wall)}
+
+/* Índice */
+.index{padding-block:calc(96px + env(safe-area-inset-top,0px)) 64px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+.index h2{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:44px 32px}
+.grid button{all:unset;cursor:pointer;display:block}
+.grid .thumb{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--panel)}
+.grid img{max-width:82%;max-height:84%;box-shadow:var(--shadow);transition:transform .3s}
+.grid button:hover img{transform:translateY(-4px)}
+.grid button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.grid .meta{margin-top:12px;font-family:var(--f-mono);font-size:.75rem;color:var(--ink-soft)}
+.grid .meta b{display:block;font-family:var(--f-display);font-size:1.05rem;color:var(--ink)}
+
+/* Ficha de obra */
+.detail{position:fixed;inset:0;z-index:40;background:var(--wall);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  padding-block:calc(72px + env(safe-area-inset-top,0px)) calc(28px + env(safe-area-inset-bottom,0px));
+  padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));gap:clamp(24px,5vw,72px);align-items:center}
+.detail .img{min-height:0;height:100%;display:flex;align-items:center;justify-content:center}
+.detail img{max-width:100%;max-height:100%;box-shadow:var(--shadow)}
+.detail .info{min-width:0;align-self:center}
+.detail .num{font-family:var(--f-mono);font-size:.8rem;color:var(--ink-soft);letter-spacing:.06em}
+.detail h3{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5vw,4.2rem);letter-spacing:-.035em;line-height:.95;margin:10px 0 22px;text-wrap:balance}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-family:var(--f-mono);font-size:.82rem;margin:0 0 28px}
+.detail dt{color:var(--ink-soft)}.detail dd{margin:0}
+.detail .nav{display:flex;gap:8px}
+.detail .nav button,.detail .close,.panel .close{border:1px solid var(--ink);background:none;padding:10px 14px;cursor:pointer;font-family:var(--f-mono);font-size:.8rem}
+.detail .nav button:hover,.detail .close:hover,.panel .close:hover{background:var(--ink);color:var(--wall)}
+.detail .close,.panel .close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:max(20px,calc(env(safe-area-inset-right,0px) + 12px))}
+
+/* Panel sobre mí */
+.panel{position:fixed;z-index:35;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--panel);border-left:1px solid var(--line);overflow:auto;
+  padding-block:calc(80px + env(safe-area-inset-top,0px)) 48px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+.panel .why-title s{text-decoration-color:var(--accent);text-decoration-thickness:4px}
+.panel .avatar{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:52% 28%;margin:0 0 22px;box-shadow:var(--shadow)}
+.panel .pub{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.panel .pub:hover{color:var(--accent)}
+.panel .pub-meta{font-family:var(--f-mono);font-size:.78rem;color:var(--ink-soft)}
+.panel h2{font-family:var(--f-display);font-weight:800;font-size:2.6rem;letter-spacing:-.03em;line-height:1;margin:0 0 22px}
+.panel h3{font-family:var(--f-mono);font-weight:500;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:36px 0 10px}
+.panel p{margin:0 0 1em;max-width:52ch}
+.panel .ig{font-size:.85rem;padding:13px 20px 15px;transform:rotate(-1.4deg);clip-path:polygon(0 6%,18% 0,40% 5%,63% 1%,84% 6%,100% 2%,98% 45%,100% 92%,81% 100%,60% 95%,38% 100%,16% 94%,1% 100%,2% 52%)}
+
+@media (max-width:760px){
+  .detail{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:18px}
+  .detail{grid-template-rows:max-content max-content;overflow-y:auto;align-content:start}
+  .detail .img{height:auto;min-height:auto}
+  .detail img{max-height:62vh}
+  .detail .info{max-height:none;overflow:visible;padding-bottom:24px}
+  .detail h3{margin:6px 0 12px}
+  .detail dl{margin-bottom:16px}
+  .minimap{display:none}
+  .cartela{font-size:18px;top:calc(100% + 20px)}
+  .cartela b{font-size:25px}
+  .title-block p{font-size:31px;max-width:20ch}
+  .cta{font-size:23px;padding:20px 26px;margin-top:30px}
+  .cta-note{font-size:19px;margin-top:16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .grid .meta b{font-size:.95rem}
+  .hint{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px))}
+  .menu{gap:0}.menu a,.menu button{padding:8px 7px;font-size:.7rem}
+  .brand{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <a class="brand" href="#" id="home">Re<span class="cut">cortes</span></a>
+  <nav class="menu" aria-label="Vistas">
+    <a href="#" id="go-wall" aria-current="true">Obra</a>
+    <a href="#porque" id="go-why">Por qué</a>
+    <a href="#sobre" id="go-about">Sobre mí</a>
+  </nav>
+</header>
+
+<main>
+  <div class="viewport" id="viewport" tabindex="0" aria-label="Pared de obras. Arrastra o usa las flechas para recorrerla.">
+    <div class="wall" id="wall"></div>
+  </div>
+  <div class="hud" id="hud">
+    <div class="minimap" id="minimap" aria-hidden="true"></div>
+    <div class="zoom">
+      <button type="button" id="zin" aria-label="Acercar">+</button>
+      <button type="button" id="zout" aria-label="Alejar">−</button>
+      <button type="button" id="zfit" aria-label="Ver la pared entera">⤢</button>
+    </div>
+  </div>
+  <div class="switch" role="group" aria-label="Forma de ver la obra">
+    <a href="#" id="sw-wall" aria-current="true">Pared</a><a href="#lista" id="sw-list">Lista</a>
+  </div>
+  <p class="hint" id="hint">Arrastra para recorrer · pellizca para zoom</p>
+
+  <section class="index" id="index" hidden aria-labelledby="i-title">
+    <h2 id="i-title">Obra</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<section class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <button class="close" id="d-close" type="button">Cerrar ✕</button>
+  <div class="img"><img id="d-img" alt=""></div>
+  <div class="info">
+    <div class="num" id="d-num"></div>
+    <h3 id="d-title"></h3>
+    <dl>
+      <dt>Técnica</dt><dd>Collage analógico</dd>
+      <dt>Soporte</dt><dd>Papel</dd>
+      <dt>Pieza</dt><dd>Original, única</dd>
+    </dl>
+    <p class="pub-tag d-pub" id="d-pub" hidden></p>
+    <div class="d-text" id="d-text" hidden></div>
+    <div class="nav">
+      <button type="button" id="d-prev">← Anterior</button>
+      <button type="button" id="d-next">Siguiente →</button>
+    </div>
+  </div>
+</section>
+
+<aside class="panel" id="why" hidden aria-labelledby="w-title">
+  <button class="close" id="w-close" type="button">Cerrar ✕</button>
+  <h2 id="w-title" class="why-title">Aquí no hay <s>Ctrl+Z</s></h2>
+  <p>Recortar y pegar me ha hecho conectar ideas y descubrir cosas sobre mí misma. Me encanta pasar las páginas de revistas antiguas, alucinar con lo que se leía hace tiempo y, de ahí, recortar, recortar y empezar a encajar las piezas.</p>
+  <p>Muchas veces no sé lo que estoy contando hasta que lo veo pegado. El collage me ha explicado cosas de mí que no sabía.</p>
+  <p>Y aquí un corte es un corte. No se deshace ni se regenera. Si me equivoco, el error se queda en la pieza y a veces acaba siendo lo mejor de ella.</p>
+  <h3>El baúl</h3>
+  <p>Mi mayor tesoro son las revistas antiguas, unos mapas muy viejos de cuando todavía no había tantos límites, y los recibos y papeles que voy coleccionando. Un poco Diógenes, lo admito. Todo lo que ves en estas piezas salió de ahí.</p>
+  <a class="ig" href="#sobre">Encarga una pieza única →</a>
+</aside>
+
+<aside class="panel" id="about" hidden aria-labelledby="a-title">
+  <button class="close" id="a-close" type="button">Cerrar ✕</button>
+  <img class="avatar" src="img/quien-soy.jpg" alt="Autorretrato de Marta Sarabia en collage">
+  <h2 id="a-title">Marta Sarabia</h2>
+  <p>De día ayudo a empresas a trabajar con inteligencia artificial. El resto del tiempo lo paso con unas tijeras y un baúl lleno de papeles viejos.</p>
+  <p>No lo vivo como una contradicción. Cuanto más digital es todo, más valor tiene lo que se hace despacio y con las manos.</p>
+  <h3>Encargos</h3>
+  <p>Hago piezas únicas por encargo, para ti o para regalar. Cuéntame la idea. Si quieres, puedo trabajar con tus propias fotos, mapas o papeles.</p>
+  <h3>Publicaciones</h3>
+  <p><a class="pub" href="https://doi.org/10.17811/jaclr.25064" target="_blank" rel="noopener">«Creamos mundos» ↗</a><br><i>Journal of Artistic Creation and Literary Research</i> (JACLR), Universidad de Oviedo<br><span class="pub-meta">Vol. 14, n.º 3 · diciembre 2026 · pp. 137–139</span></p>
+  <h3>Contacto</h3>
+  <p>Escríbeme por Instagram.</p>
+  <a class="ig" href="https://www.instagram.com/martateikea_recortes/" target="_blank" rel="noopener">@martateikea_recortes ↗</a>
+</aside>
+
+<script>
+(() => {
+/* Obras: archivo, título provisional, ancho en la pared, fila, columna, proporción alto/ancho */
+const works = [
+  ["quien-soy","Autorretrato",280,2,5,1],
+  ["creamos-mundos","Creamos mundos",340,0,5,1.131,"JACLR, diciembre 2026"],
+  ["circulo-rojo","Saltar para empezar",340,0,0,1.055],
+  ["ausencia","Ausencia",270,0,1,1.25],
+  ["salto","Plantarle cara al invierno",290,0,2,1.305],
+  ["gambia","Gambia",300,0,3,1.25],
+  ["memorandum","Memorandum",280,0,4,1.243],
+  ["travesia","Enumerando islas",290,1,0,1.25],
+  ["cuerpo","De colores",290,1,1,1.25],
+  ["fotografo-artico","Ártico",290,1,3,1.309],
+  ["alfiler","Se clavó",280,1,4,1.25],
+  ["cafe-comercial","Café Comercial",250,1,6,1.534],
+  ["atlas","El sonido de descorchar",300,2,0,1.247],
+  ["living","Clorofila que vuela",300,2,1,1.249],
+  ["pulpo","Azulejo",380,2,2,0.744],
+  ["azulejo","Tabla de mareas",300,2,3,1.146],
+  ["fachada","Fachada",280,2,4,1.25],
+  ["japon-matsumoto","Día 7 · Matsumoto",270,0,8,1.406],
+  ["japon-kamikochi","Día 8 · Kamikochi",270,1,7,1.396],
+  ["japon-takayama","Día 9 · Takayama",270,1,8,1.366],
+  ["japon-miyajima","Día 11 · Miyajima",270,2,7,1.41],
+  ["japon-kioto","Día 13 · Kioto",270,2,8,1.396]
+];
+const W = 5200, H = 1800, COL = [330,890,1450,2010,2570,3130,3690,4300,4860], ROW = [360,900,1440]; // línea de centros de cada fila
+const wall = document.getElementById('wall'), vp = document.getElementById('viewport');
+wall.style.width = W+'px'; wall.style.height = H+'px';
+
+const rects = [];
+works.forEach((w,i) => {
+  const [file,title,width,r,c,ar] = w, h = width*ar, x = COL[c]-width/2, y = ROW[r]-h/2;
+  const fig = document.createElement('figure'); fig.className = 'work';
+  Object.assign(fig.style,{left:x+'px',top:y+'px',width:width+'px'});
+  const n = String(i+1).padStart(2,'0');
+  fig.innerHTML = `<button type="button" aria-label="Abrir ${title}"><img src="img/${file}.jpg" alt="${title}, collage analógico" draggable="false"></button>
+    <figcaption class="cartela"><b>${title}</b>Nº ${n} · ${file.startsWith('japon-') ? 'Cuaderno de Japón' : 'Collage analógico'}${w[6] ? `<span class="pub-tag">Publicada en ${w[6]}</span>` : ''}</figcaption>`;
+  fig.querySelector('button').addEventListener('click', e => { if (moved) { e.preventDefault(); return; } openDetail(i); });
+  wall.appendChild(fig); rects.push([x,y,width,h]);
+});
+// Título y texto de sala
+const tb = document.createElement('div'); tb.className = 'title-block';
+Object.assign(tb.style,{left:(COL[2]-250)+'px',top:(ROW[1]-170)+'px',width:'520px'});
+tb.innerHTML = `<h1>Re<span class="cut">cortes</span></h1><p>Recorto, pego y coso trozos de revistas antiguas y de mapas muy viejos, <em>de cuando todavía no había tantos límites</em>.</p><a class="cta" href="#sobre">Encarga una pieza única →</a><span class="cta-note">Sin prompt. Con tijera.</span>`;
+tb.querySelector('.cta').addEventListener('click', e => { if (moved) e.preventDefault(); });
+wall.appendChild(tb);
+const wt = document.createElement('div'); wt.className = 'walltext';
+Object.assign(wt.style,{left:(COL[5]-170)+'px',top:(ROW[1]-150)+'px',width:'340px'});
+wt.innerHTML = `<h2>Aquí no hay <s>Ctrl+Z</s></h2><p>Recorto para conectar imágenes que no tienen nada que ver. Y aquí un corte es un corte: no se deshace ni se regenera.</p><button class="more" type="button">Leer más →</button>`;
+wt.querySelector('button').addEventListener('click', e => { if (!moved) location.hash = 'porque'; });
+wall.appendChild(wt);
+// Sala 2: Cuaderno de Japón
+const sep = document.createElement('div'); sep.className = 'sala';
+Object.assign(sep.style,{left:'3970px',top:'140px',height:(H-280)+'px'}); wall.appendChild(sep);
+const jt = document.createElement('div'); jt.className = 'walltext';
+Object.assign(jt.style,{left:(COL[7]-170)+'px',top:(ROW[0]-150)+'px',width:'340px'});
+jt.innerHTML = `<p class="sala-label">Sala 2</p><h2>Cuaderno de Japón</h2><p>Cada día del viaje recogía de la calle lo que encontraba: folletos, mapas, sellos. Por la noche lo convertía en un collage. Una regla: solo vale lo que encontré ese día.</p><p class="sala-label" style="margin-top:14px">Japón · otoño de 2025</p>`;
+wall.appendChild(jt);
+rects.push([COL[7]-170,ROW[0]-150,340,280]);
+rects.push([COL[2]-250,ROW[1]-120,520,330],[COL[5]-170,ROW[1]-150,340,300]);
+
+/* Cámara */
+let s = 1, tx = 0, ty = 0, raf = 0;
+const SCALES = [0.32,0.45,0.62,0.8,1,1.2,1.6];
+const vw = () => vp.clientWidth, vh = () => vp.clientHeight;
+function clamp(){
+  const pad = 120*s, ww = W*s, hh = H*s;
+  tx = ww+2*pad < vw() ? (vw()-ww)/2 : Math.min(pad, Math.max(vw()-ww-pad, tx));
+  ty = hh+2*pad < vh() ? (vh()-hh)/2 : Math.min(pad+40, Math.max(vh()-hh-pad, ty));
+}
+function render(){ clamp(); wall.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${s})`; drawMap(); }
+function centerOn(x,y){ tx = vw()/2 - x*s; ty = vh()/2 - y*s + 20; render(); }
+function zoomTo(ns, cx = vw()/2, cy = vh()/2){
+  const wx = (cx-tx)/s, wy = (cy-ty)/s; s = ns; tx = cx - wx*s; ty = cy - wy*s; render();
+}
+function step(dir){ const i = SCALES.findIndex(v => v >= s-0.001); const j = Math.max(0,Math.min(SCALES.length-1,(i<0?SCALES.length-1:i)+dir)); zoomTo(SCALES[j]); }
+document.getElementById('zin').onclick = () => step(1);
+document.getElementById('zout').onclick = () => step(-1);
+document.getElementById('zfit').onclick = () => { s = Math.min(vw()/(W+120), (vh()-60)/(H+120)); centerOn(W/2,H/2); };
+
+/* Arrastre con inercia y pellizco para zoom */
+let moved = false, vx = 0, vy = 0;
+const pts = new Map(); let sx = 0, sy = 0, lx = 0, ly = 0, lt = 0, pinch0 = 0, s0 = 1;
+const hint = document.getElementById('hint');
+setTimeout(() => hint.classList.add('gone'), 4500);
+const MAXS = () => vw() < 700 ? 1.6 : 1.2, MINS = 0.3;
+const mid = () => { const a = [...pts.values()]; return [(a[0].x+a[1].x)/2, (a[0].y+a[1].y)/2, Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y)]; };
+vp.addEventListener('pointerdown', e => {
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); cancelAnimationFrame(raf); vx = vy = 0;
+  if (pts.size === 1) { moved = false; sx = lx = e.clientX; sy = ly = e.clientY; lt = performance.now(); }
+  if (pts.size === 2) { moved = true; hint.classList.add('gone'); const [mx,my,d] = mid(); pinch0 = d; s0 = s; lx = mx; ly = my;
+    for (const id of pts.keys()) { try { vp.setPointerCapture(id); } catch(_){} } }
+});
+vp.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (pts.size >= 2) { const [mx,my,d] = mid(); tx += mx-lx; ty += my-ly; lx = mx; ly = my; zoomTo(Math.min(MAXS(), Math.max(MINS, s0*d/pinch0)), mx, my); return; }
+  if (!moved && Math.hypot(e.clientX-sx, e.clientY-sy) > 6) { moved = true; vp.classList.add('dragging'); try { vp.setPointerCapture(e.pointerId); } catch(_){} hint.classList.add('gone'); }
+  if (!moved) return;
+  const now = performance.now(), dt = Math.max(1, now-lt), dx = e.clientX-lx, dy = e.clientY-ly;
+  tx += dx; ty += dy; vx = dx/dt*16; vy = dy/dt*16; lx = e.clientX; ly = e.clientY; lt = now; render();
+});
+const up = e => {
+  if (!pts.has(e.pointerId)) return; const was = pts.size; pts.delete(e.pointerId);
+  if (pts.size === 1) { const [p] = pts.values(); lx = p.x; ly = p.y; lt = performance.now(); vx = vy = 0; return; }
+  if (pts.size) return;
+  vp.classList.remove('dragging');
+  if (moved && was === 1) { const glide = () => { vx *= .92; vy *= .92; tx += vx; ty += vy; render(); if (Math.abs(vx)+Math.abs(vy) > .3) raf = requestAnimationFrame(glide); }; raf = requestAnimationFrame(glide); }
+  setTimeout(() => moved = false, 0);
+};
+vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
+vp.addEventListener('wheel', e => { e.preventDefault(); hint.classList.add('gone');
+  if (e.ctrlKey) zoomTo(Math.min(MAXS(), Math.max(MINS, s * Math.exp(-e.deltaY*0.01))), e.clientX, e.clientY);
+  else { tx -= e.deltaX; ty -= e.deltaY; render(); }
+}, {passive:false});
+vp.addEventListener('keydown', e => {
+  const k = {ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+  if (k) { e.preventDefault(); tx += k[0]*160; ty += k[1]*160; render(); }
+  if (e.key === '+') step(1); if (e.key === '-') step(-1);
+});
+
+/* Minimapa */
+const mm = document.getElementById('minimap');
+function buildMap(){
+  const mw = mm.clientWidth, k = mw/W; mm.style.height = H*k+'px'; mm.innerHTML = '';
+  rects.forEach(([x,y,w,h]) => { const i = document.createElement('i'); Object.assign(i.style,{left:x*k+'px',top:y*k+'px',width:w*k+'px',height:h*k+'px'}); mm.appendChild(i); });
+  const v = document.createElement('i'); v.className = 'vp'; v.id = 'mmvp'; mm.appendChild(v);
+}
+function drawMap(){
+  const v = document.getElementById('mmvp'); if (!v) return; const k = mm.clientWidth/W;
+  const x = Math.max(0,-tx/s), y = Math.max(0,-ty/s), w = Math.min(W, vw()/s), h = Math.min(H, vh()/s);
+  Object.assign(v.style,{left:x*k+'px',top:y*k+'px',width:Math.min(w,W-x)*k+'px',height:Math.min(h,H-y)*k+'px'});
+}
+mm.addEventListener('click', e => { const r = mm.getBoundingClientRect(), k = mm.clientWidth/W; centerOn((e.clientX-r.left)/k, (e.clientY-r.top)/k); });
+
+/* Lista */
+const grid = document.getElementById('grid');
+works.forEach(([file,title],i) => {
+  const b = document.createElement('button'); b.type = 'button';
+  b.innerHTML = `<div class="thumb"><img src="img/${file}.jpg" alt="${title}, collage analógico" loading="lazy"></div><div class="meta"><b>${title}</b>Nº ${String(i+1).padStart(2,'0')} · ${file.startsWith('japon-') ? 'Cuaderno de Japón' : 'Collage analógico'}</div>`;
+  b.onclick = () => openDetail(i); grid.appendChild(b);
+});
+
+/* Ficha */
+const det = document.getElementById('detail'); let cur = 0, lastFocus = null;
+const texts = {
+  "creamos-mundos": `<p>Creamos mundos. Empecé recortando mapas viejos que iban a acabar descartados. Y descubrí que un mapa roto también sirve para dibujar otro territorio.</p>
+<p>Este collage es esa idea. Las señoras con sus sillas blancas en la puerta de una vecina charlando a la fresca. La frutería de siempre, donde ya saben lo que quieres. Los lazos que nadie planifica y que sostienen.</p>
+<p>Hace falta estar. Repetir el gesto. Aparecer.</p>
+<p>Creamos mundos así: con lo que ya teníamos delante, mirado de otra manera.</p>`
+};
+function openDetail(i){
+  cur = (i+works.length)%works.length; const [file,title] = works[cur];
+  document.getElementById('d-img').src = `img/${file}.jpg`; document.getElementById('d-img').alt = `${title}, collage analógico`;
+  document.getElementById('d-title').textContent = title;
+  const dt = document.getElementById('d-text'); dt.hidden = !texts[file]; dt.innerHTML = texts[file] || '';
+  const dp = document.getElementById('d-pub'); dp.hidden = !works[cur][6]; dp.textContent = works[cur][6] ? 'Publicada en ' + works[cur][6] : '';
+  document.getElementById('d-num').textContent = `Nº ${String(cur+1).padStart(2,'0')} / ${String(works.length).padStart(2,'0')}`;
+  if (det.hidden) { lastFocus = document.activeElement; det.hidden = false; document.getElementById('d-close').focus(); }
+}
+function closeDetail(){ det.hidden = true; lastFocus && lastFocus.focus && lastFocus.focus(); }
+document.getElementById('d-close').onclick = closeDetail;
+document.getElementById('d-prev').onclick = () => openDetail(cur-1);
+document.getElementById('d-next').onclick = () => openDetail(cur+1);
+document.addEventListener('keydown', e => {
+  if (!det.hidden) { if (e.key === 'Escape') closeDetail(); if (e.key === 'ArrowLeft') openDetail(cur-1); if (e.key === 'ArrowRight') openDetail(cur+1); return; }
+  if (e.key === 'Escape' && (location.hash === '#sobre' || location.hash === '#porque')) back();
+});
+
+/* Vistas */
+const about = document.getElementById('about'), idx = document.getElementById('index'), hud = document.getElementById('hud');
+const why = document.getElementById('why');
+let lastView = '';
+const back = () => { if (lastView) location.hash = lastView; else { history.replaceState(null,'',location.pathname); route(); } };
+document.getElementById('a-close').onclick = back;
+document.getElementById('w-close').onclick = back;
+function route(){
+  const h = location.hash.slice(1);
+  if (h === '' || h === 'lista') lastView = h;
+  const isIndex = lastView === 'lista';
+  idx.hidden = !isIndex; vp.hidden = isIndex; hud.hidden = isIndex; hint.hidden = isIndex;
+  document.body.classList.toggle('is-index', isIndex);
+  about.hidden = h !== 'sobre'; why.hidden = h !== 'porque';
+  document.getElementById('go-wall').setAttribute('aria-current', String(h === '' || h === 'lista'));
+  document.getElementById('go-why').setAttribute('aria-current', String(h === 'porque'));
+  document.getElementById('go-about').setAttribute('aria-current', String(h === 'sobre'));
+  document.getElementById('sw-wall').setAttribute('aria-current', String(!isIndex));
+  document.getElementById('sw-list').setAttribute('aria-current', String(isIndex));
+  if (!isIndex) { buildMap(); render(); }
+}
+window.addEventListener('hashchange', route);
+document.getElementById('home').onclick = e => { e.preventDefault(); history.replaceState(null,'',location.pathname); route(); s = vw() < 700 ? 0.55 : 0.8; centerOn(COL[2], ROW[1]); };
+document.getElementById('go-wall').onclick = e => { e.preventDefault(); back(); };
+document.getElementById('sw-wall').onclick = e => { e.preventDefault(); lastView = ''; history.replaceState(null,'',location.pathname); route(); };
+/* Viaje de cámara por la pared */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flyTo(wx, wy, ns, dur = 1200){
+  cancelAnimationFrame(raf); if (reduce) dur = 1;
+  const s1 = s, cx1 = (vw()/2 - tx)/s, cy1 = (vh()/2 - ty + 20)/s, t0 = performance.now();
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  const tick = now => {
+    const k = ease(Math.min(1, (now-t0)/dur));
+    s = s1 + (ns-s1)*k - Math.sin(Math.PI*k) * 0.3 * Math.min(s1, ns); // se aleja un poco a mitad de camino
+    const cx = cx1 + (wx-cx1)*k, cy = cy1 + (wy-cy1)*k;
+    tx = vw()/2 - cx*s; ty = vh()/2 - cy*s + 20; render();
+    if (k < 1) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+document.getElementById('go-why').onclick = e => {
+  e.preventDefault(); hint.classList.add('gone');
+  lastView = ''; history.replaceState(null,'',location.pathname); route();
+  document.getElementById('go-why').setAttribute('aria-current','true');
+  document.getElementById('go-wall').setAttribute('aria-current','false');
+  flyTo(COL[5], ROW[1], 1);
+};
+window.addEventListener('resize', () => { buildMap(); render(); });
+
+s = vw() < 700 ? 0.55 : (vw() < 1100 ? 0.62 : 0.8);
+buildMap(); centerOn(COL[2], ROW[1]); route();
+})();
+</script>
+
+</body>
+</html>
