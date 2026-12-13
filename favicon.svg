@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>.h{fill:none;stroke:#2341a6;stroke-width:5}.b{fill:#141414}@media (prefers-color-scheme:dark){.h{stroke:#7f9bff}.b{fill:#ecebe6}}</style>
+  <path class="b" d="M28.5 33.5 L56 6.5 L58.5 9.5 L34 37.5 Z"/>
+  <path class="b" d="M35.5 33.5 L8 6.5 L5.5 9.5 L30 37.5 Z"/>
+  <circle class="b" cx="32" cy="34.5" r="2.6"/>
+  <circle class="h" cx="19" cy="49" r="9"/>
+  <circle class="h" cx="45" cy="49" r="9"/>
+  <path class="h" d="M25.5 42.5 L30 37.5 M38.5 42.5 L34 37.5"/>
+</svg>
