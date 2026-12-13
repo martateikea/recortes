@@ -9,6 +9,7 @@ body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 img{max-width:100%}
 </style>
 <title>Marta Sarabia · Recortes</title>
+<meta name="robots" content="noai, noimageai">
 <meta name="description" content="Collage analógico de Marta Sarabia. Recorto, pego y coso trozos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,6 +114,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Índice */
 .index{padding-block:calc(96px + env(safe-area-inset-top,0px)) 64px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
 .index h2{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.03em;line-height:1;margin:0 0 36px}
+.legal{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.03em;line-height:1.6;color:var(--ink-soft);margin:40px 0 0}
+.panel .legal,.detail .legal{margin:48px 0 0;font-size:.72rem;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:44px 32px}
 .grid button{all:unset;cursor:pointer;display:block}
 .grid .thumb{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:var(--panel)}
@@ -206,6 +209,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <section class="index" id="index" hidden aria-labelledby="i-title">
     <h2 id="i-title">Obra</h2>
     <div class="grid" id="grid"></div>
+    <p class="legal">© 2026 Marta Sarabia. Las obras son originales y únicas. Si quieres usar alguna imagen, escríbeme antes y lo hablamos.</p>
   </section>
 </main>
 
@@ -226,6 +230,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <button type="button" id="d-prev">← Anterior</button>
       <button type="button" id="d-next">Siguiente →</button>
     </div>
+    <p class="legal">© 2026 Marta Sarabia. Las obras son originales y únicas. Si quieres usar alguna imagen, escríbeme antes y lo hablamos.</p>
   </div>
 </section>
 
@@ -253,6 +258,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <h3>Contacto</h3>
   <p>Escríbeme por Instagram.</p>
   <a class="ig" href="https://www.instagram.com/martateikea_recortes/" target="_blank" rel="noopener">@martateikea_recortes ↗</a>
+  <p class="legal">© 2026 Marta Sarabia. Las obras son originales y únicas. Si quieres usar alguna imagen, escríbeme antes y lo hablamos.</p>
 </aside>
 
 <script>
