@@ -29,15 +29,15 @@ for i, f in enumerate(sorted(glob.glob(f'{T}/pared/f*.png'))):
     c.save(f'{T}/pared/c{i:04d}.png', compress_level=1)
 EOF
 
-# 3. Montaje: tres tramos de vídeo con rótulo, la pared y el cierre
+# 3. Montaje: tres tramos de vídeo con rótulo, la pared y el cierre (el corte a cámara lenta)
 V="scale=1080:1920:flags=lanczos,hqdn3d=1.5:1.5:3:3,eq=contrast=1.06:saturation=1.08,fps=30,setsar=1"
 ffmpeg -loglevel error -y \
   -ss 1 -t 6 -i "$REVISTA" \
   -ss 0 -t 4 -i "$RECORTE" \
   -ss 29.5 -t 4 -i "$RECORTE" \
   -framerate 30 -i "$TMP/pared/c%04d.png" \
-  -loop 1 -t 2.8 -framerate 30 -i "$TMP/final.png" \
-  -loop 1 -i "$TMP/t1.png" -loop 1 -i "$TMP/t2.png" \
+  -ss 33.5 -t 1.06 -i "$RECORTE" \
+  -loop 1 -i "$TMP/t1.png" -loop 1 -i "$TMP/t2.png" -loop 1 -i "$TMP/cierre.png" \
   -filter_complex "
    [0:v]setpts=(PTS-STARTPTS)/3,$V,trim=duration=2[a];
    [1:v]setpts=(PTS-STARTPTS)/2,$V,trim=duration=2[b];
@@ -46,7 +46,8 @@ ffmpeg -loglevel error -y \
    [ab][5:v]overlay=shortest=1:enable='gte(t,0.15)'[ab1];
    [c][6:v]overlay=shortest=1:enable='gte(t,0.3)'[c1];
    [3:v]fps=30,setsar=1,tpad=stop_mode=clone:stop_duration=0.3[d];
-   [4:v]fps=30,setsar=1,fade=in:st=0:d=0.25:color=0xf3f3f0[e];
+   [4:v]setpts=(PTS-STARTPTS)*2,scale=1080:1920:flags=lanczos,hqdn3d=1.5:1.5:3:3,eq=contrast=1.04:brightness=-0.10:saturation=0.85,vignette=PI/4,fps=30,setsar=1,tpad=stop_mode=clone:stop_duration=0.6[e0];
+   [e0][7:v]overlay=shortest=1:enable='gte(t,0.2)'[e];
    [ab1][c1][d][e]concat=n=4:v=1,format=yuv420p[out]" \
   -map "[out]" -an -c:v libx264 -preset slow -crf 18 -r 30 -movflags +faststart "$SALIDA"
 ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 "$SALIDA"
