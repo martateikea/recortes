@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Rótulos del reel (1080×1920). grabar_rotulos.js hace una captura de cada <section>. -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=block" rel="stylesheet">
+<style>
+:root{--wall:#f3f3f0;--ink:#141414;--soft:#6b6b66;--accent:#2341a6;
+ --fd:"Bricolage Grotesque",sans-serif;--fb:"Newsreader",serif;--fm:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}body{margin:0}
+section{position:relative;width:1080px;height:1920px;overflow:hidden}
+.clear{background:transparent}
+.cut{display:inline-block;background:var(--ink);color:var(--wall);padding:.06em .2em .14em;
+ clip-path:polygon(0 4%,8% 0,22% 5%,41% 1%,63% 4%,82% 0,100% 5%,98% 48%,100% 96%,77% 100%,55% 95%,33% 100%,12% 96%,0 100%,2% 52%)}
+.light{background:var(--wall);color:var(--ink)}
+.big{font-family:var(--fd);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0}
+.t{position:absolute;left:70px;top:300px;width:940px}
+</style></head><body>
+
+<section class="clear" id="t1"><div class="t">
+  <p class="big" style="font-size:128px"><span class="cut" style="transform:rotate(-2deg)">Llevo años</span><br><span class="cut" style="transform:rotate(1.2deg);margin-top:10px">recortando.</span></p>
+</div></section>
+
+<section class="clear" id="t2"><div class="t">
+  <p class="big" style="font-size:128px"><span class="cut" style="transform:rotate(-1.5deg)">Un corte</span><br><span class="cut light" style="transform:rotate(1.5deg);margin-top:10px">es un corte.</span></p>
+</div></section>
+
+<section id="fondo" style="background:#e9e9e3">
+  <div class="t" style="top:150px"><p class="big" style="font-size:96px"><span class="cut" style="transform:rotate(-1.6deg)">Ahora tiene casa.</span></p></div>
+</section>
+
+<section id="final" style="background:var(--wall);color:var(--ink)">
+  <div style="position:absolute;left:96px;top:560px;width:900px">
+    <p class="big" style="font-size:150px">Sin prompt.</p>
+    <p class="big" style="font-size:150px;margin-top:18px"><span class="cut" style="transform:rotate(-2.2deg)">Con tijera.</span></p>
+    <p style="font-family:var(--fb);font-size:46px;line-height:1.3;margin:70px 0 0;max-width:20ch">Collage analógico de Marta Sarabia. <em style="color:var(--accent)">Recorto, pego y coso trozos.</em></p>
+    <p style="font-family:var(--fm);font-size:34px;letter-spacing:.02em;margin:60px 0 0;color:var(--soft)">martateikea.github.io/recortes</p>
+  </div>
+</section>
+</body></html>
