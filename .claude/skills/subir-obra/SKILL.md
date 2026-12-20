@@ -70,6 +70,8 @@ Commit en `main` con un mensaje en español que diga qué obra entra («Añade "
 - `<meta name="robots" content="noai, noimageai">` en la cabecera.
 - `robots.txt` que bloquea los rastreadores de IA conocidos. Ojo: en `martateikea.github.io/recortes/` los rastreadores solo leen el robots.txt de la raíz del dominio, así que este archivo empieza a contar de verdad cuando la web tenga dominio propio. Si sale un rastreador nuevo de IA, añádelo a la lista.
 
+- Estadísticas sin cookies con GoatCounter (panel en https://martateikea-recortes.goatcounter.com). Cada ficha abierta cuenta como `/obra/<archivo>`, así que una obra nueva se mide sola sin tocar nada. Si añades un botón importante, mételo en el listener de clics del final de `index.html`.
+
 ## Lo que esto no hace
 
 Nada de esto impide técnicamente que alguien descargue una imagen. Sirve para que la autoría viaje con el archivo, para dejar constancia de que no se autoriza su uso para entrenar IA, y para que cualquier copia sea de baja resolución. No añadas marcas de agua visibles sobre la obra salvo que Marta lo pida.

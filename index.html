@@ -432,6 +432,7 @@ function openDetail(i){
   cur = (i+works.length)%works.length; const [file,title] = works[cur];
   document.getElementById('d-img').src = `img/${file}.jpg`; document.getElementById('d-img').alt = `${title}, collage analógico`;
   document.getElementById('d-title').textContent = title;
+  window.recuento && window.recuento({path:'/obra/'+file, title});
   const dt = document.getElementById('d-text'); dt.hidden = !texts[file]; dt.innerHTML = texts[file] || '';
   const dp = document.getElementById('d-pub'); dp.hidden = !works[cur][6]; dp.textContent = works[cur][6] ? 'Publicada en ' + works[cur][6] : '';
   document.getElementById('d-num').textContent = `Nº ${String(cur+1).padStart(2,'0')} / ${String(works.length).padStart(2,'0')}`;
@@ -500,5 +501,28 @@ buildMap(); centerOn(COL[2], ROW[1]); route();
 })();
 </script>
 
+<script>
+/* Estadísticas sin cookies (GoatCounter): visitas, secciones, obras abiertas y clics en los botones que importan.
+   Panel: https://martateikea-recortes.goatcounter.com */
+(() => {
+  const cola = [];
+  window.goatcounter = {no_onload: true};
+  window.recuento = o => { if (window.goatcounter.count) { try { window.goatcounter.count(o); } catch (_) {} } else cola.push(o); };
+  const secciones = {'': ['/', 'Pared'], lista: ['/lista', 'Lista'], sobre: ['/sobre', 'Sobre mí'], porque: ['/porque', 'Por qué']};
+  const vista = () => { const v = secciones[location.hash.slice(1)]; if (v) recuento({path: v[0], title: v[1]}); };
+  window.addEventListener('hashchange', vista);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    const ev = h.includes('instagram.com') ? 'clic-instagram' : h === '#sobre' && a.matches('.cta,.ig') ? 'clic-encarga' : h.includes('jaclr') ? 'clic-publicacion' : '';
+    if (ev) recuento({path: ev, title: a.textContent.trim(), event: true});
+  }, true);
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = 'https://martateikea-recortes.goatcounter.com/count';
+  s.onload = () => { vista(); cola.splice(0).forEach(recuento); };
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
