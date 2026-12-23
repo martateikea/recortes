@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<!-- Rótulos de un reel de postal. Parámetros en la URL: ?titulo=...&frase=...&remate=...  -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@400&display=block" rel="stylesheet">
+<style>
+:root{--wall:#f3f3f0;--ink:#141414;--fd:"Bricolage Grotesque",sans-serif;--fm:"IBM Plex Mono",monospace}
+body{margin:0}section{position:relative;width:1080px;height:1920px;background:transparent}
+.cut{display:inline-block;background:var(--ink);color:var(--wall);padding:.06em .2em .14em;
+ clip-path:polygon(0 4%,8% 0,22% 5%,41% 1%,63% 4%,82% 0,100% 5%,98% 48%,100% 96%,77% 100%,55% 95%,33% 100%,12% 96%,0 100%,2% 52%)}
+.light{background:var(--wall);color:var(--ink)}
+.big{font-family:var(--fd);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0}
+.mono{display:inline-block;font-family:var(--fm);font-size:30px;letter-spacing:.05em;text-transform:uppercase;background:var(--wall);color:var(--ink);padding:10px 16px;margin:0 0 14px}
+</style></head><body>
+<section id="titulo"><div style="position:absolute;left:70px;top:270px">
+  <p class="mono">Serie de postales</p><br><p class="big" style="font-size:120px"><span class="cut" style="transform:rotate(-2deg)" id="t"></span></p></div></section>
+<section id="frase"><div style="position:absolute;left:70px;right:70px;top:1280px">
+  <p class="big" style="font-size:110px"><span class="cut light" style="transform:rotate(1.2deg)" id="f"></span><br><span class="cut" style="transform:rotate(-1.6deg);margin-top:12px" id="r"></span></p></div></section>
+<script>const q=new URLSearchParams(location.search);
+t.textContent=q.get('titulo')||'';f.textContent=q.get('frase')||'';r.textContent=q.get('remate')||'';if(!r.textContent)r.remove();</script>
+</body></html>
